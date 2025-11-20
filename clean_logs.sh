@@ -1,0 +1,10 @@
+#!/bin/bash
+
+LOG_DIR="/var/log"
+DAYS=7
+
+echo "Deleting logs older than $DAYS days from $LOG_DIR"
+find $LOG_DIR -type f -mtime +$DAYS -exec rm -f {} \;
+
+echo "Cleanup completed."
+
